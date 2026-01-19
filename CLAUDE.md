@@ -1,218 +1,180 @@
-# Typography Course Project - Design Guidelines
-
-This document captures the design patterns and guidelines learned while building the 30-Day Typography Mastery course.
+# Typography Course - Project Guidelines
 
 ## Project Overview
 
 A 30-day interactive typography course for designers featuring:
 - Calendar-based navigation with progress tracking
 - 30 lessons with theory, exercises, and real-world examples
-- Interactive SVG mockups with annotated typography principles
-- Local storage persistence for progress
-
-## Design System (Vercel-Inspired Dark Theme)
-
-### Color Palette
-
-```css
-:root {
-    /* Backgrounds - layered depth */
-    --bg-primary: #0A0A0A;      /* Main background */
-    --bg-secondary: #111111;     /* Slightly elevated */
-    --bg-tertiary: #171717;      /* Cards, hover states */
-    --bg-elevated: #1A1A1A;      /* Active states, modals */
-
-    /* Borders - subtle separation */
-    --border: #262626;           /* Primary borders */
-    --border-light: #333333;     /* Secondary borders */
-
-    /* Text - contrast hierarchy */
-    --text-primary: #EDEDED;     /* Main content */
-    --text-secondary: #A1A1A1;   /* Supporting text */
-    --text-tertiary: #707070;    /* Muted/disabled */
-
-    /* Accent colors */
-    --accent: #7C3AED;           /* Primary purple */
-    --accent-light: #A78BFA;     /* Lighter purple */
-    --accent-subtle: rgba(124, 58, 237, 0.15);
-
-    /* Semantic colors */
-    --success: #22C55E;
-    --success-subtle: rgba(34, 197, 94, 0.15);
-    --warning: #F59E0B;
-    --error: #EF4444;
-}
-```
-
-### Typography
-
-```css
-:root {
-    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    --font-mono: 'SF Mono', 'Fira Code', 'Consolas', monospace;
-}
-
-body {
-    font-family: var(--font-sans);
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-    /* Inter-specific OpenType features */
-    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
-}
-
-/* Use tabular numbers for stats/progress */
-.stats { font-variant-numeric: tabular-nums; }
-
-/* Tight letter-spacing for headings */
-h1 { letter-spacing: -0.03em; }
-h2 { letter-spacing: -0.02em; }
-
-/* Responsive font sizing */
-h1 { font-size: clamp(32px, 5vw, 48px); }
-```
-
-### Shadows (Layered Depth)
-
-```css
-:root {
-    --shadow-sm: 0 1px 2px rgba(0,0,0,0.4);
-    --shadow-md: 0 4px 12px rgba(0,0,0,0.4), 0 1px 3px rgba(0,0,0,0.3);
-    --shadow-lg: 0 8px 24px rgba(0,0,0,0.5), 0 2px 8px rgba(0,0,0,0.3);
-}
-```
-
-### Border Radius
-
-```css
-:root {
-    --radius-sm: 6px;
-    --radius-md: 10px;
-    --radius-lg: 14px;
-}
-```
-
-## Accessibility Requirements
-
-### Minimum Touch Targets
-All interactive elements must be at least 44px in height/width:
-
-```css
-.button, .nav-tab, .clickable {
-    min-height: 44px;
-    min-width: 44px;
-}
-```
-
-### Reduced Motion Support
-Always respect user preferences:
-
-```css
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-    }
-}
-```
-
-### Color Scheme Declaration
-```css
-html { color-scheme: dark; }
-```
-
-## UI Patterns
-
-### Gradient Text for Headings
-```css
-h1 {
-    background: linear-gradient(180deg, #FFFFFF 0%, #A1A1A1 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-}
-```
-
-### Subtle Badge/Pill
-```css
-.badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.02em;
-    padding: 6px 12px;
-    background: var(--accent-subtle);
-    color: var(--accent-light);
-    border-radius: 100px;
-    border: 1px solid rgba(124, 58, 237, 0.3);
-}
-```
-
-### Progress Bar
-```css
-.progress-track {
-    height: 6px;
-    background: var(--bg-tertiary);
-    border-radius: 100px;
-    overflow: hidden;
-    border: 1px solid var(--border);
-}
-
-.progress-fill {
-    height: 100%;
-    background: linear-gradient(90deg, var(--accent) 0%, var(--accent-light) 100%);
-    border-radius: 100px;
-    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-}
-```
-
-### Card Hover States
-```css
-.card {
-    background: var(--bg-secondary);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    transition: all 0.2s ease;
-}
-
-.card:hover {
-    background: var(--bg-tertiary);
-    border-color: var(--border-light);
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
-}
-```
-
-### Smooth Cubic-Bezier Transitions
-```css
-transition: all 0.15s ease;                          /* Quick UI feedback */
-transition: all 0.2s ease;                           /* Standard transitions */
-transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1); /* Progress animations */
-```
-
-## Real-World Examples Referenced
-
-The course uses annotated SVG mockups from these products to demonstrate typography principles:
-- Medium, Stripe, Apple, GitHub, Airbnb, Notion, Linear, Vercel
+- 91 custom SVG mockups demonstrating typography principles
+- LocalStorage persistence for progress
 
 ## File Structure
 
 ```
 typography-course/
-├── index.html      # Main HTML with styles
-├── course-data.js  # 30 days of content + annotations
-└── app.js          # Rendering logic + SVG mockups
+├── index.html      # Main HTML with all CSS styles
+├── course-data.js  # 30 days of lesson content + annotations
+├── app.js          # Rendering logic + SVG mockups
+└── CLAUDE.md       # This file
 ```
 
-## Key Learnings
+---
 
-1. **Layered backgrounds** create depth without heavy shadows
-2. **Three-tier text hierarchy** (primary/secondary/tertiary) is sufficient for most UIs
-3. **Subtle borders** combined with background differences define boundaries
-4. **Tabular numbers** prevent layout shifts in counters/stats
-5. **Inter's OpenType features** improve readability (cv02, cv03, cv04, cv11)
-6. **text-wrap: balance** and **text-wrap: pretty** improve headline readability
-7. **Always include prefers-reduced-motion** for accessibility
-8. **44px minimum touch targets** are essential for mobile
+## DO
+
+### Design System
+
+- **DO** use the established CSS custom properties (variables) for all colors, spacing, and typography
+- **DO** maintain the Vercel-inspired dark theme palette:
+  - Backgrounds: `#0A0A0A`, `#111111`, `#171717`, `#1A1A1A`
+  - Text: `#EDEDED` (primary), `#A1A1A1` (secondary), `#707070` (tertiary)
+  - Accent: `#7C3AED` (purple), `#A78BFA` (light purple)
+- **DO** use Inter font with OpenType features: `font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11'`
+- **DO** use `tabular-nums` for any numbers/stats to prevent layout shifts
+- **DO** apply tight letter-spacing on headings: `-0.03em` for h1, `-0.02em` for h2
+
+### SVG Mockups
+
+- **DO** keep all mockups at `viewBox="0 0 400 240"` for consistency
+- **DO** use brand-appropriate colors in mockups (e.g., Stripe blue `#635BFF`, Netflix red `#E50914`)
+- **DO** include text elements showing the typography principle being demonstrated
+- **DO** add annotation-friendly positioning (mockups work with overlay markers)
+- **DO** follow the naming convention: `brand` for base, `brand-variant` for specific examples (e.g., `stripe`, `stripe-tracking`)
+
+### Accessibility
+
+- **DO** maintain minimum 44px touch targets for all interactive elements
+- **DO** include `@media (prefers-reduced-motion: reduce)` support
+- **DO** ensure all text colors pass WCAG AA contrast (4.5:1 minimum)
+- **DO** use semantic HTML structure
+- **DO** keep `color-scheme: dark` declaration
+
+### Code Style
+
+- **DO** use template literals for HTML generation in JavaScript
+- **DO** keep functions focused and single-purpose
+- **DO** use `const` for values that don't change, `let` for mutable state
+
+---
+
+## DON'T
+
+### Design System
+
+- **DON'T** introduce new colors outside the established palette
+- **DON'T** use arbitrary pixel values - stick to the spacing/radius system
+- **DON'T** mix font families - use Inter for UI, monospace only for code examples
+- **DON'T** use pure white (`#FFFFFF`) for large text areas - use `#EDEDED` instead
+
+### SVG Mockups
+
+- **DON'T** change the viewBox dimensions from `400x240`
+- **DON'T** use external images or links in SVGs - keep them self-contained
+- **DON'T** create overly complex SVGs - they should be schematic/educational, not pixel-perfect replicas
+- **DON'T** forget to add the mockup to the `mockups` object in `generateMockup()`
+- **DON'T** use mockup names that don't match course-data.js references
+
+### Content
+
+- **DON'T** modify lesson content structure without updating both `course-data.js` and rendering logic in `app.js`
+- **DON'T** add days beyond 30 without updating the `weeks` array
+- **DON'T** remove the three required fields per example: `name`, `desc`, `mockup`, `annotations`
+
+### Accessibility
+
+- **DON'T** use color alone to convey meaning
+- **DON'T** disable focus indicators
+- **DON'T** use font sizes below 12px for readable content
+- **DON'T** create animations without reduced-motion fallbacks
+
+### Code
+
+- **DON'T** use `var` - use `const` or `let`
+- **DON'T** store sensitive data in localStorage
+- **DON'T** add external dependencies - keep it vanilla HTML/CSS/JS
+
+---
+
+## Adding New Mockups
+
+1. Add the mockup key and SVG to `app.js` in the `mockups` object
+2. Follow the naming pattern: `'brand-variant'`
+3. Use the standard viewBox: `viewBox="0 0 400 240"`
+4. Include visual elements that demonstrate the typography concept
+5. Reference it in `course-data.js` with matching `mockup:` value
+
+Example:
+```javascript
+'newbrand-example': `
+    <svg viewBox="0 0 400 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="240" fill="#1A1A1A"/>
+        <!-- Add mockup content here -->
+    </svg>
+`,
+```
+
+---
+
+## Adding New Lessons
+
+Each lesson in `course-data.js` requires:
+
+```javascript
+{
+    day: 31,  // Sequential day number
+    title: "Lesson Title",
+    category: "Category Name",
+    duration: "30 min",
+    lesson: `<p>HTML content here</p>`,
+    examples: [
+        {
+            name: "Brand Name",
+            desc: "Description of what this example shows",
+            mockup: "mockup-key",  // Must exist in app.js
+            annotations: [
+                { x: 50, y: 50, label: "1", text: "Annotation text" }
+            ]
+        }
+        // 3 examples per lesson
+    ],
+    practice: [
+        { title: "Exercise Title", desc: "Exercise description" }
+        // 2 exercises per lesson
+    ]
+}
+```
+
+---
+
+## Color Reference
+
+| Purpose | Variable | Hex |
+|---------|----------|-----|
+| Background primary | `--bg-primary` | `#0A0A0A` |
+| Background secondary | `--bg-secondary` | `#111111` |
+| Background tertiary | `--bg-tertiary` | `#171717` |
+| Background elevated | `--bg-elevated` | `#1A1A1A` |
+| Border | `--border` | `#262626` |
+| Border light | `--border-light` | `#333333` |
+| Text primary | `--text-primary` | `#EDEDED` |
+| Text secondary | `--text-secondary` | `#A1A1A1` |
+| Text tertiary | `--text-tertiary` | `#707070` |
+| Accent | `--accent` | `#7C3AED` |
+| Accent light | `--accent-light` | `#A78BFA` |
+| Success | `--success` | `#22C55E` |
+| Warning | `--warning` | `#F59E0B` |
+| Error | `--error` | `#EF4444` |
+
+---
+
+## Testing Checklist
+
+Before deploying changes:
+
+- [ ] All 30 days render without errors
+- [ ] Progress tracking saves/loads correctly
+- [ ] All mockups display (no fallbacks to `default`)
+- [ ] Responsive on mobile (375px+)
+- [ ] Dark mode looks correct
+- [ ] No console errors
+- [ ] Annotations position correctly on mockups
