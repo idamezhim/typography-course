@@ -178,3 +178,53 @@ Before deploying changes:
 - [ ] Dark mode looks correct
 - [ ] No console errors
 - [ ] Annotations position correctly on mockups
+
+---
+
+## GitHub Pages Deployment
+
+Hosted at https://idamezhim.github.io/typography-course/
+
+### Re-enabling Pages After Privacy Change
+
+**Important:** If the repo is made private and then public again, GitHub Pages gets automatically disabled and must be manually re-enabled:
+
+```bash
+# For static sites deployed from a branch (like this project)
+gh api repos/OWNER/REPO/pages -X POST --input - <<< '{"source":{"branch":"main","path":"/"}}'
+
+# For sites using GitHub Actions deployment
+gh api repos/OWNER/REPO/pages -X POST -f build_type=workflow
+```
+
+### SPA Routing on GitHub Pages
+
+If you ever convert this to a single-page app with client-side routing (React Router, Vue Router, etc.), you'll need:
+
+1. **basename on router** - Set to match repo name (e.g., `basename="/typography-course"`)
+2. **404.html** - Create in root with redirect script:
+   ```html
+   <!DOCTYPE html>
+   <html>
+     <head>
+       <script>
+         sessionStorage.redirect = location.href;
+       </script>
+       <meta http-equiv="refresh" content="0;URL='/typography-course/'">
+     </head>
+   </html>
+   ```
+3. **Restoration script in index.html** - Add before app loads:
+   ```html
+   <script>
+     (function() {
+       var redirect = sessionStorage.redirect;
+       delete sessionStorage.redirect;
+       if (redirect && redirect !== location.href) {
+         history.replaceState(null, null, redirect);
+       }
+     })();
+   </script>
+   ```
+
+This ensures direct URL access and page refreshes work correctly on GitHub Pages.
